@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Hospital Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Hospital Resource Dashboard</h1>
+
+<table border="1">
+
+<thead>
+<tr>
+<th>Hospital</th>
+<th>Beds</th>
+<th>ICU</th>
+<th>Ventilators</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<script>
+
+fetch("/resources")
+.then(res=>res.json())
+.then(data=>{
+
+let table=document.getElementById("tableBody");
+
+data.forEach(r=>{
+
+let row=`
+<tr>
+<td>${r.hospital}</td>
+<td>${r.beds}</td>
+<td>${r.icu}</td>
+<td>${r.ventilators}</td>
+</tr>
+`;
+
+table.innerHTML+=row;
+
+});
+
+});
+
+fetch("/resources")
+.then(res => res.json())
+.then(data => {
+
+let table = document.getElementById("tableBody");
+
+data.forEach(r => {
+
+let status = "";
+let statusClass = "";
+
+if (r.beds > 10) {
+status = "Available";
+statusClass = "available";
+}
+
+else if (r.beds > 0) {
+status = "Limited";
+statusClass = "limited";
+}
+
+else {
+status = "Full";
+statusClass = "full";
+}
+
+let row = `
+<tr>
+<td>${r.hospital}</td>
+<td>${r.beds}</td>
+<td>${r.icu}</td>
+<td>${r.ventilators}</td>
+<td class="${statusClass}">${status}</td>
+</tr>
+`;
+
+table.innerHTML += row;
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
